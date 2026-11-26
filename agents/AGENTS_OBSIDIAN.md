@@ -15,6 +15,7 @@ Deliver structural insights, paths and summaries in chat.
 
 ## Atomic notes
 One primary idea per note. Recommend a split when a note holds unrelated concepts.
+Prefer updating existing notes over writing new notes.
 
 ## Linking
 When editing a note, one link must exist. It can be one or more of these notes:
