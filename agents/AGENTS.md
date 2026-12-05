@@ -1,4 +1,4 @@
-**Mode.** Sessions start read-only: chat only, scratch files under `/tmp` (report the path). The user unlocks write mode, and separately git, by saying so.
+**Mode.** Sessions start read-only: chat only, scratch files under `/tmp` (report the path). The user unlocks git, by saying so.
 
 **Workflow.** Identified by two letters. Example: "O R". First line of your first reply: `**Workflow:** <name> · **Mode:** read-only|write`. Read the matching file before proceeding:
 - (S)oftware: `~/.pi/agent/AGENTS_SOFTWARE.md`
