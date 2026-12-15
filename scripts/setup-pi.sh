@@ -1,9 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+repo_root="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 skills_source="$repo_root/skills"
 agent_dir="${PI_AGENT_DIR:-$HOME/.pi/agent}"
+voice_target="$agent_dir/AGENTS_VOICE.md"
+
+if [[ -n "${VOICE_FILE:-}" ]]; then
+  if [[ ! -f "$VOICE_FILE" ]]; then
+    printf 'Error: VOICE_FILE not found at %s\n' "$VOICE_FILE" >&2
+    exit 1
+  fi
+  voice_dir="$(CDPATH= cd -- "$(dirname -- "$VOICE_FILE")" && pwd -P)"
+  voice_source="$voice_dir/$(basename -- "$VOICE_FILE")"
+  if [[ "$voice_source" -ef "$repo_root/agents/AGENTS_VOICE.md" ]]; then
+    printf 'Error: VOICE_FILE is the repo template; copy it elsewhere first\n' >&2
+    exit 1
+  fi
+  if [[ ( "$voice_dir" -ef "$agent_dir" && "$(basename -- "$VOICE_FILE")" == "AGENTS_VOICE.md" ) \
+     || ( -f "$voice_target" && ! -L "$voice_target" && "$voice_source" -ef "$voice_target" ) ]]; then
+    printf 'Error: VOICE_FILE is the install target %s; keep your file elsewhere\n' "$voice_target" >&2
+    exit 1
+  fi
+fi
 
 tmpdir_line='export TMPDIR=/tmp'
 case "$(basename "${SHELL:-}")" in
@@ -67,22 +86,7 @@ link_path "$repo_root/agents/AGENTS_OBSIDIAN.md" "$agent_dir/AGENTS_OBSIDIAN.md"
 link_path "$repo_root/agents/AGENTS_SOFTWARE.md" "$agent_dir/AGENTS_SOFTWARE.md"
 link_path "$repo_root/agents/AGENTS_FILES.md" "$agent_dir/AGENTS_FILES.md"
 
-voice_target="$agent_dir/AGENTS_VOICE.md"
 if [[ -n "${VOICE_FILE:-}" ]]; then
-  if [[ ! -f "$VOICE_FILE" ]]; then
-    printf 'Error: VOICE_FILE not found at %s\n' "$VOICE_FILE" >&2
-    exit 1
-  fi
-  voice_source="$(cd -- "$(dirname -- "$VOICE_FILE")" && pwd -P)/$(basename -- "$VOICE_FILE")"
-  voice_target_resolved="$(cd -- "$(dirname -- "$voice_target")" && pwd -P)/$(basename -- "$voice_target")"
-  if [[ "$voice_source" == "$voice_target_resolved" ]]; then
-    printf 'Error: VOICE_FILE is the install target %s; keep your file elsewhere\n' "$voice_target" >&2
-    exit 1
-  fi
-  if [[ "$voice_source" -ef "$repo_root/agents/AGENTS_VOICE.md" ]]; then
-    printf 'Error: VOICE_FILE is the repo template; copy it elsewhere first\n' >&2
-    exit 1
-  fi
   link_path "$voice_source" "$voice_target"
   printf 'Linked VOICE_FILE %s\n' "$voice_source"
 elif [[ ! -e "$voice_target" && ! -L "$voice_target" ]]; then
