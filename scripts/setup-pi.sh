@@ -67,6 +67,22 @@ link_path "$repo_root/agents/AGENTS_OBSIDIAN.md" "$agent_dir/AGENTS_OBSIDIAN.md"
 link_path "$repo_root/agents/AGENTS_SOFTWARE.md" "$agent_dir/AGENTS_SOFTWARE.md"
 link_path "$repo_root/agents/AGENTS_FILES.md" "$agent_dir/AGENTS_FILES.md"
 
+voice_target="$agent_dir/AGENTS_VOICE.md"
+if [[ -n "${VOICE_FILE:-}" ]]; then
+  if [[ ! -f "$VOICE_FILE" ]]; then
+    printf 'Error: VOICE_FILE not found at %s\n' "$VOICE_FILE" >&2
+    exit 1
+  fi
+  voice_source="$(cd -- "$(dirname -- "$VOICE_FILE")" && pwd -P)/$(basename -- "$VOICE_FILE")"
+  link_path "$voice_source" "$voice_target"
+  printf 'Linked VOICE_FILE %s\n' "$voice_source"
+elif [[ ! -e "$voice_target" && ! -L "$voice_target" ]]; then
+  cp "$repo_root/agents/AGENTS_VOICE.md" "$voice_target"
+  printf 'Copied voice template to %s, fill it in\n' "$voice_target"
+else
+  printf 'Kept existing %s\n' "$voice_target"
+fi
+
 printf 'Pi is configured to use skills from %s\n' "$skills_source"
 printf 'Primary agent instructions linked from %s/agents\n' "$repo_root"
 printf 'Restart Pi or run /reload to load the changes.\n'

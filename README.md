@@ -48,6 +48,7 @@ The setup script automatically links the shared agent instructions for all workf
 1. **Obsidian Knowledge** — My workflow for maintaining knowledge, vault organization, and documentation. Inspired by Nick Milo.
 2. **Software Engineering** — My workflow for code, debugging, and infrastructure. Inspired by Matt Pocock and Andrej Karpathy.
 3. **Files** — A workflow for managing multiple external physical drives.
+4. **Voice** — A workflow for drafting public posts in your voice. Setup copies a template to `~/.pi/agent/AGENTS_VOICE.md` once for you to fill in; reruns never overwrite it. To keep your own file elsewhere, run `VOICE_FILE=/path/to/file.md ./scripts/setup-pi.sh` to link it instead.
 
 The linked files are:
 
@@ -56,9 +57,10 @@ The linked files are:
 ~/.pi/agent/AGENTS_OBSIDIAN.md
 ~/.pi/agent/AGENTS_SOFTWARE.md
 ~/.pi/agent/AGENTS_FILES.md
+~/.pi/agent/AGENTS_VOICE.md
 ```
 
-This ensures that upon Pi launch, you specify working on software, knowledge, file management, or a hybrid of these. Because these are links, updates pulled into the repository are used automatically after restarting Pi or running `/reload`.
+This ensures that upon Pi launch, you specify working on software, knowledge, file management, posts, or a hybrid of these. Because these are links, updates pulled into the repository are used automatically after restarting Pi or running `/reload`.
 
 ## Step 4: Verify Skills Installation
 
