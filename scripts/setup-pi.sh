@@ -74,11 +74,22 @@ if [[ -n "${VOICE_FILE:-}" ]]; then
     exit 1
   fi
   voice_source="$(cd -- "$(dirname -- "$VOICE_FILE")" && pwd -P)/$(basename -- "$VOICE_FILE")"
+  voice_target_resolved="$(cd -- "$(dirname -- "$voice_target")" && pwd -P)/$(basename -- "$voice_target")"
+  if [[ "$voice_source" == "$voice_target_resolved" ]]; then
+    printf 'Error: VOICE_FILE is the install target %s; keep your file elsewhere\n' "$voice_target" >&2
+    exit 1
+  fi
+  if [[ "$voice_source" -ef "$repo_root/agents/AGENTS_VOICE.md" ]]; then
+    printf 'Error: VOICE_FILE is the repo template; copy it elsewhere first\n' >&2
+    exit 1
+  fi
   link_path "$voice_source" "$voice_target"
   printf 'Linked VOICE_FILE %s\n' "$voice_source"
 elif [[ ! -e "$voice_target" && ! -L "$voice_target" ]]; then
   cp "$repo_root/agents/AGENTS_VOICE.md" "$voice_target"
   printf 'Copied voice template to %s, fill it in\n' "$voice_target"
+elif [[ -L "$voice_target" && ! -e "$voice_target" ]]; then
+  printf 'Warning: %s is a broken symlink; fix it or rerun with VOICE_FILE=/path\n' "$voice_target" >&2
 else
   printf 'Kept existing %s\n' "$voice_target"
 fi
