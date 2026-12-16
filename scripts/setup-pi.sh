@@ -4,22 +4,22 @@ set -euo pipefail
 repo_root="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 skills_source="$repo_root/skills"
 agent_dir="${PI_AGENT_DIR:-$HOME/.pi/agent}"
-voice_target="$agent_dir/AGENTS_VOICE.md"
+brand_target="$agent_dir/AGENTS_BRAND.md"
 
-if [[ -n "${VOICE_FILE:-}" ]]; then
-  if [[ ! -f "$VOICE_FILE" ]]; then
-    printf 'Error: VOICE_FILE not found at %s\n' "$VOICE_FILE" >&2
+if [[ -n "${BRAND_FILE:-}" ]]; then
+  if [[ ! -f "$BRAND_FILE" ]]; then
+    printf 'Error: BRAND_FILE not found at %s\n' "$BRAND_FILE" >&2
     exit 1
   fi
-  voice_dir="$(CDPATH= cd -- "$(dirname -- "$VOICE_FILE")" && pwd -P)"
-  voice_source="$voice_dir/$(basename -- "$VOICE_FILE")"
-  if [[ "$voice_source" -ef "$repo_root/agents/AGENTS_VOICE.md" ]]; then
-    printf 'Error: VOICE_FILE is the repo template; copy it elsewhere first\n' >&2
+  brand_dir="$(CDPATH= cd -- "$(dirname -- "$BRAND_FILE")" && pwd -P)"
+  brand_source="$brand_dir/$(basename -- "$BRAND_FILE")"
+  if [[ "$brand_source" -ef "$repo_root/agents/AGENTS_BRAND.md" ]]; then
+    printf 'Error: BRAND_FILE is the repo template; copy it elsewhere first\n' >&2
     exit 1
   fi
-  if [[ ( "$voice_dir" -ef "$agent_dir" && "$(basename -- "$VOICE_FILE")" == "AGENTS_VOICE.md" ) \
-     || ( -f "$voice_target" && ! -L "$voice_target" && "$voice_source" -ef "$voice_target" ) ]]; then
-    printf 'Error: VOICE_FILE is the install target %s; keep your file elsewhere\n' "$voice_target" >&2
+  if [[ ( "$brand_dir" -ef "$agent_dir" && "$(basename -- "$BRAND_FILE")" == "AGENTS_BRAND.md" ) \
+     || ( -f "$brand_target" && ! -L "$brand_target" && "$brand_source" -ef "$brand_target" ) ]]; then
+    printf 'Error: BRAND_FILE is the install target %s; keep your file elsewhere\n' "$brand_target" >&2
     exit 1
   fi
 fi
@@ -86,16 +86,16 @@ link_path "$repo_root/agents/AGENTS_OBSIDIAN.md" "$agent_dir/AGENTS_OBSIDIAN.md"
 link_path "$repo_root/agents/AGENTS_SOFTWARE.md" "$agent_dir/AGENTS_SOFTWARE.md"
 link_path "$repo_root/agents/AGENTS_FILES.md" "$agent_dir/AGENTS_FILES.md"
 
-if [[ -n "${VOICE_FILE:-}" ]]; then
-  link_path "$voice_source" "$voice_target"
-  printf 'Linked VOICE_FILE %s\n' "$voice_source"
-elif [[ ! -e "$voice_target" && ! -L "$voice_target" ]]; then
-  cp "$repo_root/agents/AGENTS_VOICE.md" "$voice_target"
-  printf 'Copied voice template to %s, fill it in\n' "$voice_target"
-elif [[ -L "$voice_target" && ! -e "$voice_target" ]]; then
-  printf 'Warning: %s is a broken symlink; fix it or rerun with VOICE_FILE=/path\n' "$voice_target" >&2
+if [[ -n "${BRAND_FILE:-}" ]]; then
+  link_path "$brand_source" "$brand_target"
+  printf 'Linked BRAND_FILE %s\n' "$brand_source"
+elif [[ ! -e "$brand_target" && ! -L "$brand_target" ]]; then
+  cp "$repo_root/agents/AGENTS_BRAND.md" "$brand_target"
+  printf 'Copied brand template to %s, fill it in\n' "$brand_target"
+elif [[ -L "$brand_target" && ! -e "$brand_target" ]]; then
+  printf 'Warning: %s is a broken symlink; fix it or rerun with BRAND_FILE=/path\n' "$brand_target" >&2
 else
-  printf 'Kept existing %s\n' "$voice_target"
+  printf 'Kept existing %s\n' "$brand_target"
 fi
 
 printf 'Pi is configured to use skills from %s\n' "$skills_source"

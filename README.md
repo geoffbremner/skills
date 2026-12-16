@@ -43,12 +43,12 @@ All repository skills are discovered recursively. The `in-progress` and `depreca
 
 ## Step 3: Agent Instructions
 
-The setup script automatically links the shared agent instructions for all workflows except Voice, which is copied:
+The setup script automatically links the shared agent instructions for all workflows except Brand, which is copied:
 
 1. **Obsidian Knowledge** — My workflow for maintaining knowledge, vault organization, and documentation. Inspired by Nick Milo.
 2. **Software Engineering** — My workflow for code, debugging, and infrastructure. Inspired by Matt Pocock and Andrej Karpathy.
 3. **Files** — A workflow for managing multiple external physical drives.
-4. **Voice** — A workflow for drafting public posts in your voice. This repo is public and your filled-in voice file is private: keep it outside your clone and never commit it. Setup copies a template to `~/.pi/agent/AGENTS_VOICE.md` once for you to fill in; the copy is one-time and does not pick up template changes when you pull, and reruns never overwrite it. To keep your own file elsewhere, run `VOICE_FILE=/path/to/file.md ./scripts/setup-pi.sh` to link it instead; an existing copy at `~/.pi/agent/AGENTS_VOICE.md` is then moved to a timestamped backup, not deleted.
+4. **Brand** — A workflow for drafting public posts in your brand voice. This repo is public and your filled-in brand file is private: keep it outside your clone and never commit it. Setup copies a template to `~/.pi/agent/AGENTS_BRAND.md` once for you to fill in; the copy is one-time and does not pick up template changes when you pull, and reruns never overwrite it. To keep your own file elsewhere, run `BRAND_FILE=/path/to/file.md ./scripts/setup-pi.sh` to link it instead; an existing copy at `~/.pi/agent/AGENTS_BRAND.md` is then moved to a timestamped backup, not deleted.
 
 The linked files are:
 
