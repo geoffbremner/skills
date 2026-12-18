@@ -2,7 +2,7 @@
 # Sandbox tests for scripts/setup-pi.sh. Every case runs against a throwaway
 # HOME and PI_AGENT_DIR; the real home directory and ~/.pi are never touched.
 set -u
-unset CDPATH
+unset CDPATH BRAND_FILE
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 script="$repo_root/scripts/setup-pi.sh"
