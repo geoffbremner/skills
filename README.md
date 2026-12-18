@@ -43,11 +43,12 @@ All repository skills are discovered recursively. The `in-progress` and `depreca
 
 ## Step 3: Agent Instructions
 
-The setup script automatically links the shared agent instructions for all workflows:
+The setup script automatically links the shared agent instructions for all workflows except Brand, which is copied:
 
 1. **Obsidian Knowledge** — My workflow for maintaining knowledge, vault organization, and documentation. Inspired by Nick Milo.
 2. **Software Engineering** — My workflow for code, debugging, and infrastructure. Inspired by Matt Pocock and Andrej Karpathy.
 3. **Files** — A workflow for managing multiple external physical drives.
+4. **Brand** — A workflow for drafting public posts in your brand voice.
 
 The linked files are:
 
@@ -58,7 +59,9 @@ The linked files are:
 ~/.pi/agent/AGENTS_FILES.md
 ```
 
-This ensures that upon Pi launch, you specify working on software, knowledge, file management, or a hybrid of these. Because these are links, updates pulled into the repository are used automatically after restarting Pi or running `/reload`.
+This ensures that upon Pi launch, you specify working on software, knowledge, file management, posts, or a hybrid of these. Because the listed files are links, updates pulled into the repository are used automatically after restarting Pi or running `/reload`.
+
+To check the setup script, run `./scripts/test-setup-pi.sh`; it uses a throwaway `HOME` and never touches your real `~/.pi`.
 
 ## Step 4: Verify Skills Installation
 
