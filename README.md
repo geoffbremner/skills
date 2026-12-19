@@ -39,7 +39,7 @@ The script links Pi's standard global skill directory (`~/.pi/agent/skills`) to 
 
 The script also adds `export TMPDIR=/tmp` to your shell startup file (`~/.zshenv` for zsh, `~/.bashrc` for bash) if it isn't already there. This changes the temp directory for every new shell, replacing the macOS default under `/var/folders/`. It's generally fine, but open a new shell after running the script.
 
-All repository skills are discovered recursively. The `in-progress` and `deprecated` directories are available but are not intended for normal use.
+All repository skills are discovered recursively. Retired skills live in `retired/`, outside `skills/`, so they are not loaded.
 
 ## Step 3: Agent Instructions
 
