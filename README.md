@@ -39,7 +39,7 @@ The script links Pi's standard global skill directory (`~/.pi/agent/skills`) to 
 
 The script also adds `export TMPDIR=/tmp` to your shell startup file (`~/.zshenv` for zsh, `~/.bashrc` for bash) if it isn't already there. This changes the temp directory for every new shell, replacing the macOS default under `/var/folders/`. It's generally fine, but open a new shell after running the script.
 
-All repository skills are discovered recursively. The `in-progress` and `deprecated` directories are available but are not intended for normal use.
+All repository skills are discovered recursively. Retired skills live in `retired/`, outside `skills/`, so they are not loaded.
 
 ## Step 3: Agent Instructions
 
@@ -93,6 +93,16 @@ pi install npm:pi-token-usage
 ```bash
 /usage
 ```
+## Step 6: Add external skills
+
+These live in their own repositories, not in this one.
+
+### herdr
+[Source](https://github.com/herdrdev/herdr/blob/HEAD/skills/herdr/SKILL.md). Lets an agent control [Herdr](https://herdr.dev), a terminal multiplexer for coding agents.
+```bash
+npx skills add herdrdev/herdr --skill herdr -g
+```
+
 ## Troubleshooting
 
 ### Skills not showing up?
