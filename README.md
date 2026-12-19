@@ -2,7 +2,7 @@
 
 👤 **Author:** Geoff Bremner  
 🔗 **Connect:** https://linktr.ee/gbaudio  
-🤖 **Built with Gemini and tested with Gemini.**
+🤖 **Built with Gemini and Anthropic models.**
 
 ---
 
