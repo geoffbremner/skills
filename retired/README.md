@@ -33,6 +33,18 @@ Skills I no longer use but want to keep. This folder sits outside `skills/`, so 
 - [writing-fragments](./writing-fragments/SKILL.md)
 - [writing-shape](./writing-shape/SKILL.md)
 
+## Retire a skill
+
+From the repository root, for example with `tdd`:
+
+```bash
+git mv skills/engineering/tdd retired/tdd
+git mv docs/engineering/tdd.md retired/tdd/docs.md   # if it has a docs page
+rm ~/.claude/skills/tdd                              # Claude Code link
+```
+
+Then remove it from its `skills/` README, add it to the list above, and run `/reload` in Pi.
+
 ## Restore a skill
 
 From the repository root, for example with `tdd`:
