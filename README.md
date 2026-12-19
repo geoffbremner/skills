@@ -93,6 +93,16 @@ pi install npm:pi-token-usage
 ```bash
 /usage
 ```
+## Step 6: Add external skills
+
+These live in their own repositories, not in this one.
+
+### herdr
+[Source](https://github.com/herdrdev/herdr/blob/HEAD/skills/herdr/SKILL.md). Lets an agent control [Herdr](https://herdr.dev), a terminal multiplexer for coding agents.
+```bash
+npx skills add herdrdev/herdr --skill herdr -g
+```
+
 ## Troubleshooting
 
 ### Skills not showing up?

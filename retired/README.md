@@ -15,6 +15,7 @@ Skills I no longer use but want to keep. This folder sits outside `skills/`, so 
 - [loop-me](./loop-me/SKILL.md)
 - [migrate-to-shoehorn](./migrate-to-shoehorn/SKILL.md)
 - [pr](./pr/SKILL.md)
+- [research](./research/SKILL.md)
 - [resolving-merge-conflicts](./resolving-merge-conflicts/SKILL.md)
 - [retro](./retro/SKILL.md)
 - [scaffold-exercises](./scaffold-exercises/SKILL.md)
