@@ -103,6 +103,14 @@ These live in their own repositories, not in this one.
 npx skills add herdrdev/herdr --skill herdr -g
 ```
 
+## Bonus: Claude Code
+
+After Step 2, run:
+```bash
+./scripts/setup-claude.sh
+```
+Claude Code then uses Pi's agent instructions and skills, with its own built-in skills off. Rerun after adding or renaming a skill, then restart Claude Code.
+
 ## Troubleshooting
 
 ### Skills not showing up?
