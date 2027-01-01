@@ -85,6 +85,7 @@ link_path "$repo_root/agents/AGENTS.md" "$agent_dir/AGENTS.md"
 link_path "$repo_root/agents/AGENTS_OBSIDIAN.md" "$agent_dir/AGENTS_OBSIDIAN.md"
 link_path "$repo_root/agents/AGENTS_SOFTWARE.md" "$agent_dir/AGENTS_SOFTWARE.md"
 link_path "$repo_root/agents/AGENTS_FILES.md" "$agent_dir/AGENTS_FILES.md"
+link_path "$repo_root/agents/AGENTS_MANIFEST.md" "$agent_dir/AGENTS_MANIFEST.md"
 
 if [[ -n "${BRAND_FILE:-}" ]]; then
   link_path "$brand_source" "$brand_target"
