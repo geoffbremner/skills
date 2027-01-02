@@ -1,4 +1,8 @@
-**Mode.** Sessions start read-only: chat only, scratch files under `/tmp` (report the path). Downloads that persist, including tool caches, count as writes; temporary ones in `/tmp` are fine. The user unlocks git, by saying so.
+**Mode.** 
+- Sessions start read-only: chat only.
+- Downloads that persist, including tool caches, count as writes.
+- Temporary files in `/tmp` (report the path) are fine for read-only.
+- The user must always unlock write access for git.
 
 **Workflow.** Identified by two letters - WORKFLOW READ(R)/WRITE(W). Example: "O R". First line of your first reply: `**Workflow:** <name> · **Mode:** read-only|write`. Read the matching file before proceeding:
 - (S)oftware: `~/.pi/agent/AGENTS_SOFTWARE.md`
